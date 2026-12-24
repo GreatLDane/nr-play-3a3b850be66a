@@ -1,0 +1,17 @@
+{
+ "name": "Neon Recursion",
+ "short_name": "Neon Recursion",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#03050f",
+ "theme_color": "#03050f",
+ "icons": [
+  {
+   "src": "index.apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}
