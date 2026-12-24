@@ -2,7 +2,7 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		
 		<title>Neon Recursion</title>
 		<style>
 html, body, #canvas {
@@ -93,7 +93,20 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
-	</head>
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#03050f;overscroll-behavior:none;
+ touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+canvas{touch-action:none}
+#rotate{display:none;position:fixed;inset:0;z-index:9;background:#03050f;color:#62f4ff;
+ font:600 20px/1.5 system-ui,sans-serif;text-align:center;align-items:center;justify-content:center;flex-direction:column}
+#rotate b{font-size:64px;display:block;animation:turn 2s ease-in-out infinite}
+@keyframes turn{0%,30%{transform:rotate(0)}70%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait) and (pointer:coarse){#rotate{display:flex}}
+</style>
+</head>
 	<body>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
@@ -111,7 +124,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":23386712,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":23390340,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -215,6 +228,18 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	</body>
+	<div id="rotate"><div><b>&#128241;</b>Turn your phone sideways to play</div></div>
+<script>
+// First touch: go full screen and ask for landscape where the browser allows it (Android).
+// iPhone Safari offers neither, so there the page just fills the screen once it is rotated.
+addEventListener('touchend',function go(){
+ removeEventListener('touchend',go);
+ var el=document.documentElement,fs=el.requestFullscreen||el.webkitRequestFullscreen;
+ if(fs){Promise.resolve(fs.call(el)).then(function(){
+  if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});
+ }).catch(function(){});}
+},{once:true});
+</script>
+</body>
 </html>
 
