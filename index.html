@@ -99,6 +99,20 @@ body {
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Neon Recursion">
 <link rel="manifest" href="manifest.webmanifest">
+<script>
+// iPhone sound. "playback" keeps web audio on when the ring/silent switch is set to silent, and
+// iOS only lets audio start when a touch ends, while Godot asks when it begins.
+(function(){
+ try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+ var Base=window.AudioContext||window.webkitAudioContext,all=[];
+ if(!Base)return;
+ function Wrapped(opts){var c=new Base(opts);all.push(c);return c;}
+ Wrapped.prototype=Base.prototype;
+ window.AudioContext=Wrapped;
+ function wake(){all.forEach(function(c){if(c.state!=='running'&&c.state!=='closed')c.resume().catch(function(){});});}
+ ['touchend','pointerup','click','keydown'].forEach(function(n){addEventListener(n,wake,{capture:true,passive:true});});
+})();
+</script>
 <style>
 html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#03050f;overscroll-behavior:none;
  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -127,7 +141,7 @@ canvas{touch-action:none}
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":23390340,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":23390436,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
