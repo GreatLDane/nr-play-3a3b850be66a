@@ -228,8 +228,12 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	<div id="rotate"><div><b>&#128241;</b>Turn your phone sideways to play</div></div>
+	<div id="rotate"><div><b>&#128241;</b>Turn your phone sideways to play
+<p id="inapp" style="display:none;font-size:16px;color:#ffd27a;margin:18px 24px">Messenger and Facebook's built-in browser can't rotate this page.<br>Tap &bull;&bull;&bull; or the share icon and choose <u>Open in Safari</u>.</p>
+<p><button id="anyway" style="font:600 16px system-ui;padding:10px 22px;border-radius:22px;border:2px solid #62f4ff;background:none;color:#62f4ff">Play anyway</button></p></div></div>
 <script>
+if(/FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(navigator.userAgent))document.getElementById('inapp').style.display='block';
+document.getElementById('anyway').onclick=function(){var r=document.getElementById('rotate');r.style.setProperty('display','none','important');};
 // First touch: go full screen and ask for landscape where the browser allows it (Android).
 // iPhone Safari offers neither, so there the page just fills the screen once it is rotated.
 addEventListener('touchend',function go(){
