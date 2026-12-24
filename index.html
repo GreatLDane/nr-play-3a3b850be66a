@@ -119,6 +119,13 @@ html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#03050f;
 canvas{touch-action:none}
 #rotate{display:none;position:fixed;inset:0;z-index:9;background:#03050f;color:#62f4ff;
  font:600 20px/1.5 system-ui,sans-serif;text-align:center;align-items:center;justify-content:center;flex-direction:column}
+#rotate{overflow:auto;touch-action:pan-y;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#how{display:none;max-width:330px;margin:20px auto 4px;padding:14px 18px;border:1px solid #62f4ff66;border-radius:16px;
+ background:#0a1230;color:#dff;font-size:16px;font-weight:400;text-align:left}
+#how h2{margin:0 0 2px;font-size:18px;color:#ffd27a;text-align:center}
+#how ol{margin:8px 0 0;padding-left:24px}#how li{margin:7px 0}#how strong{color:#fff}
+#how small{display:block;color:#9bc;font-size:14px;line-height:1.35}
+#how svg{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:#62f4ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #rotate b{font-size:64px;display:block;animation:turn 2s ease-in-out infinite}
 @keyframes turn{0%,30%{transform:rotate(0)}70%,100%{transform:rotate(-90deg)}}
 @media (orientation:portrait) and (pointer:coarse){#rotate{display:flex}}
@@ -246,13 +253,30 @@ const engine = new Engine(GODOT_CONFIG);
 }());
 		</script>
 	<div id="rotate"><div><b>&#128241;</b>Turn your phone sideways to play
-<p id="inapp" style="display:none;font-size:16px;color:#ffd27a;margin:18px 24px">Messenger and Facebook's built-in browser can't rotate this page.<br>Tap &bull;&bull;&bull; or the share icon and choose <u>Open in Safari</u>.</p>
-<p id="a2hs" style="display:none;font-size:15px;color:#cfe;margin:18px 24px">For full screen with no browser bars:<br>tap Share, then <u>Add to Home Screen</u>, and open the game from its icon.</p>
+<p id="inapp" style="display:none;font-size:16px;color:#ffd27a;margin:18px 24px">Messenger and Facebook's built-in browser can't rotate this page.<br>Tap &bull;&bull;&bull; or the share icon and choose <u>Open in Safari</u> or <u>Open in Chrome</u>.</p>
+<div id="how"></div>
 <p><button id="anyway" style="font:600 16px system-ui;padding:10px 22px;border-radius:22px;border:2px solid #62f4ff;background:none;color:#62f4ff">Play anyway</button></p></div></div>
 <script>
 if(/FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(navigator.userAgent))document.getElementById('inapp').style.display='block';
 var inapp=/FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(navigator.userAgent);
-if(/iPhone|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!inapp)document.getElementById('a2hs').style.display='block';
+(function(){
+ var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+ var installed=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
+ if(inapp||installed||!(ios||android))return;
+ var share='<svg viewBox="0 0 24 24"><path d="M12 15V3M8 6.5 12 3l4 3.5M8 10H5v11h14V10h-3"/></svg>',steps;
+ if(ios)steps=[
+  'Tap <strong>Share</strong> '+share+(/CriOS/.test(ua)?'<small>It is by the address bar, at the top.</small>':'<small>If you do not see it, tap &bull;&bull;&bull; first.</small>'),
+  'Tap <strong>Add to Home Screen</strong><small>Scroll down, or tap More, to find it.</small>',
+  'Tap <strong>Add</strong><small>If you see &ldquo;Open as Web App&rdquo;, leave it on.</small>',
+  'Open <strong>Neon Recursion</strong> from your home screen'];
+ else steps=[
+  'Tap the browser menu <strong>&#8942;</strong>',
+  'Tap <strong>Add to Home screen</strong> or <strong>Install app</strong>',
+  'Open <strong>Neon Recursion</strong> from your home screen'];
+ var how=document.getElementById('how');
+ how.innerHTML='<h2>Play it full screen</h2><small style="text-align:center">Add it to your phone like an app</small><ol><li>'+steps.join('</li><li>')+'</li></ol>';
+ how.style.display='block';
+})();
 document.getElementById('anyway').onclick=function(){var r=document.getElementById('rotate');r.style.setProperty('display','none','important');};
 // First touch: go full screen and ask for landscape where the browser allows it (Android).
 // iPhone Safari offers neither, so there the page just fills the screen once it is rotated.
